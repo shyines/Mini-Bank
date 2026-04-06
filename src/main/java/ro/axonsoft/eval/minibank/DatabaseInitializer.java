@@ -2,7 +2,6 @@ package ro.axonsoft.eval.minibank;
 
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
-import ro.axonsoft.eval.minibank.model.Account;
 import ro.axonsoft.eval.minibank.model.CheckingAccount;
 import ro.axonsoft.eval.minibank.repository.AccountRepository;
 
@@ -16,8 +15,8 @@ public class DatabaseInitializer implements CommandLineRunner {
     }
 
     @Override
-    public void run(String... args) {
-        if(!accountRepository.existsById(1L)) {
+    public void run(String... args) throws Exception {
+        if(!accountRepository.existsByIban("RO49AAAA1B31007593840000")) {
             accountRepository.save(new CheckingAccount("System_Bank", "RO49AAAA1B31007593840000", "RON"));
         }
     }
